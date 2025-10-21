@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Získej Mince</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="page__header">
+        <h1 class="title">Získej Mince</h1>
+        <a class="link" href="#">Zobrazit historii transakcí</a>
+      </header>
+
+      <!-- Top card: Send coins to someone else -->
+      <section class="card card--wide">
+        <div class="send-header">
+          <div class="send-title">Poslat mince někomu jinému</div>
+        </div>
+        <div class="send-row">
+          <label class="field">
+            <span class="field__label">Počet mincí</span>
+            <div class="field__control">
+              <span class="coin-icon" aria-hidden="true"></span>
+              <input id="sendCoinsInput" class="input" type="number" min="0" step="1" placeholder="Zadej počet" />
+            </div>
+          </label>
+        </div>
+      </section>
+
+      <!-- Helper text -->
+      <div class="helper">
+        <span class="helper__label">Dobíj: </span>
+        Ušetři přibližně 25 % díky nižším servisním poplatkům třetích stran.
+        <span class="helper__dot" aria-hidden="true">•</span>
+      </div>
+
+      <!-- Amount grid -->
+      <section class="grid" id="packsGrid">
+        <!-- tiles are injected by JS -->
+      </section>
+
+      <!-- Cashback banner -->
+      <section class="card card--banner">
+        <div class="banner__left">
+          <div class="badge">5%</div>
+          <div class="banner__content">
+            <div class="banner__title">
+              <span class="lock" aria-hidden="true">🔒</span>
+              Dobij si a získej cashback ve výši 5 % až do hodnoty 250 USD na další nákup Mincí
+            </div>
+            <div class="banner__meta">
+              Byl použitý výchozí kód pozvánky. <button class="link link--button" id="changeCodeBtn">Změnit kód</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Payment method + total -->
+      <section class="payment">
+        <div class="payment__row">
+          <div class="payment__label">Způsob platby</div>
+          <div class="payment__icons" aria-label="Supported cards">
+            <span class="pm visa" title="Visa"></span>
+            <span class="pm mc" title="Mastercard"></span>
+            <span class="pm amex" title="Amex"></span>
+            <span class="pm applepay" title="Apple Pay"></span>
+          </div>
+        </div>
+        <div class="payment__row">
+          <div class="payment__label">Celkem</div>
+          <div class="payment__total" id="totalPrice">Kč0.00</div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <div class="cta">
+        <button id="topUpBtn" class="btn btn--primary" disabled>Dobít</button>
+      </div>
+
+      <!-- Toast -->
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
